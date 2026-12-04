@@ -42,7 +42,7 @@ Each of Maria's four cases loads its own fixture, derived from that same test-mo
 >
 > **Done when**: all four cases return the right state and exact numbers, every response is schema-valid, messages carry no `{...}`, and the full `vitest` suite passes. Follow `quickstart.md` to verify.
 
-## Open items to resolve before implementing
+## Open items — RESOLVED
 
-1. **Code location** — Dashboard Web app root (default assumed above) vs. the `stripe-home-payout` repo. Paths shift if it lands in the latter; nothing else changes.
-2. **The `no_payout` message reason** — the `docs/payout-states.md` template offers a bracketed choice (balance below threshold / no bank account / manual schedule). Pick one concrete reason before the message can be finalized.
+1. **Code location** — SETTLED: this repo, `stripe-home-payout`, at the repo root (where Home / Panel 1 lives). `lib/payout-state/`, `app/api/payout-state/[accountId]/route.ts`, and `tests/` are created relative to the repo root.
+2. **The `no_payout` message reason** — SETTLED: "the payout schedule is manual". The finalized message templates now live in `docs/payout-states.md`.
