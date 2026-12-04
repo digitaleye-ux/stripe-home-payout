@@ -1,0 +1,6 @@
+balance_transaction_id,account_id,created_at,available_on,type,source_id,amount,fee,net,currency,balance_status,payout_id,payout_status,payout_arrival_date,payout_failure_reason,running_available_balance,running_pending_balance,description
+txn_0001,acct_test_maria_bakery,2026-11-24,2026-12-04,charge,ch_3Uj31xCRIeUSo9oT18Je3owk,200000,5830,194170,usd,available,,,,,194170,0,Catering order
+txn_0002,acct_test_maria_bakery,2026-11-25,2026-11-25,adjustment,,38375,0,38375,usd,available,,,,,232545,0,Settlement adjustment
+txn_0003,acct_test_maria_bakery,2026-11-26,2026-11-26,payout,po_0072,-420000,0,-420000,usd,available,po_0072,canceled,2026-12-01,,-187455,0,Scheduled payout to bank ****6621
+txn_0004,acct_test_maria_bakery,2026-11-27,2026-11-27,payout_cancel,po_0072,420000,0,420000,usd,available,po_0072,canceled,2026-12-01,,232545,0,Payout canceled to cover refund
+txn_0005,acct_test_maria_bakery,2026-11-28,2026-11-28,refund,ch_3Uj31xCRIeUSo9oT18Je3owk,-420000,0,-420000,usd,available,,,,,-187455,0,Refund - catering order canceled

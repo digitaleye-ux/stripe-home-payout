@@ -1,0 +1,5 @@
+balance_transaction_id,account_id,created_at,available_on,type,source_id,amount,fee,net,currency,balance_status,payout_id,payout_status,payout_arrival_date,payout_failure_reason,running_available_balance,running_pending_balance,description
+txn_0001,acct_test_maria_bakery,2026-11-24,2026-12-04,charge,ch_3Uj31oCRIeUSo9oT0jgHOpWF,300000,8730,291270,usd,available,,,,,291270,0,Daily sales batch
+txn_0002,acct_test_maria_bakery,2026-11-25,2026-12-04,charge,ch_3Uj31qCRIeUSo9oT0ph676fh,160000,4670,155330,usd,available,,,,,446600,0,Catering order
+txn_0003,acct_test_maria_bakery,2026-11-26,2026-11-26,adjustment,,4640,0,4640,usd,available,,,,,451240,0,Settlement adjustment
+txn_0004,acct_test_maria_bakery,2026-11-27,2026-11-27,payout,po_0061,-420000,0,-420000,usd,available,po_0061,pending,2026-12-02,,31240,0,Automatic payout to bank ****6621

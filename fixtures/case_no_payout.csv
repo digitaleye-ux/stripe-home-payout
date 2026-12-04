@@ -1,0 +1,3 @@
+balance_transaction_id,account_id,created_at,available_on,type,source_id,amount,fee,net,currency,balance_status,payout_id,payout_status,payout_arrival_date,payout_failure_reason,running_available_balance,running_pending_balance,description
+txn_0001,acct_test_maria_bakery,2026-11-24,2026-12-04,charge,ch_3Uj31vCRIeUSo9oT1RROh3PA,90000,2640,87360,usd,available,,,,,87360,0,Counter sale
+txn_0002,acct_test_maria_bakery,2026-11-25,2026-11-25,adjustment,,41100,0,41100,usd,available,,,,,128460,0,Settlement adjustment
