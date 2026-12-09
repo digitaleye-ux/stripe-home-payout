@@ -70,7 +70,18 @@ def get_usd_balance(client):
     return avail, pend
 
 
+def wait_for_balance_update(client, old_avail, old_pend, timeout=15.0):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        avail, pend = get_usd_balance(client)
+        if avail != old_avail or pend != old_pend:
+            return avail, pend
+        time.sleep(0.5)
+    return get_usd_balance(client)
+
+
 def create_payment(client, amount_cents, payment_method, description):
+    old_avail, old_pend = get_usd_balance(client)
     pi = client.post(
         "payment_intents",
         {
@@ -83,8 +94,22 @@ def create_payment(client, amount_cents, payment_method, description):
             "description": description,
         },
     )
-    time.sleep(0.5)
+    wait_for_balance_update(client, old_avail, old_pend)
     return pi
+
+
+def create_payout_and_wait(client, amount_cents, description):
+    old_avail, old_pend = get_usd_balance(client)
+    po = client.post(
+        "payouts",
+        {
+            "amount": amount_cents,
+            "currency": "usd",
+            "description": description,
+        },
+    )
+    wait_for_balance_update(client, old_avail, old_pend)
+    return po
 
 
 def charge_exact_net(client, target_net_cents, description):
@@ -99,9 +124,11 @@ def charge_exact_net(client, target_net_cents, description):
         pi1 = create_payment(client, gross1, "pm_card_bypassPending", description)
         cur_avail, _ = get_usd_balance(client)
         remaining = (before_avail + target_net_cents) - cur_avail
-        gross2 = round((remaining + 30) / 0.971)
-        pi2 = create_payment(client, max(50, gross2), "pm_card_bypassPending", f"{description} (adjustment)")
-        return [pi1, pi2]
+        if remaining > 0:
+            gross2 = round((remaining + 30) / 0.971)
+            pi2 = create_payment(client, max(50, gross2), "pm_card_bypassPending", f"{description} (adjustment)")
+            return [pi1, pi2]
+        return [pi1]
     gross = round((target_net_cents + 30) / 0.971)
     pi = create_payment(client, max(50, gross), "pm_card_bypassPending", description)
     return [pi]
@@ -110,8 +137,7 @@ def charge_exact_net(client, target_net_cents, description):
 def reset_available_to_zero(client):
     avail, _ = get_usd_balance(client)
     if avail > 0:
-        client.post("payouts", {"amount": avail, "currency": "usd", "description": "Clear available balance"})
-        time.sleep(0.5)
+        create_payout_and_wait(client, avail, "Clear available balance")
     elif avail < 0:
         charge_exact_net(client, -avail, "Top-up to clear negative balance")
 
@@ -124,14 +150,7 @@ def case_payout_scheduled(client):
     needed = 451240 - avail  # $4,200.00 payout + $312.40 remaining available
     if needed > 0:
         charge_exact_net(client, needed, "Maria's Bakery - daily sales batch")
-    payout = client.post(
-        "payouts",
-        {
-            "amount": 420000,
-            "currency": "usd",
-            "description": "Automatic payout to bank ****6621",
-        },
-    )
+    payout = create_payout_and_wait(client, 420000, "Automatic payout to bank ****6621")
     avail, pend = get_usd_balance(client)
     print(f"Payout created: {payout['id']} | amount=${payout['amount']/100:,.2f} | status={payout['status']}")
     print(f"${avail/100:,.2f} available · ${payout['amount']/100:,.2f} on the way (arrives Tue, Dec 2)")
@@ -168,14 +187,17 @@ def case_negative_after_refund(client):
     avail, _ = get_usd_balance(client)
     if avail >= 10000:
         po_cancel = client.post("payouts", {"amount": 5000, "currency": "usd", "description": "Scheduled payout (canceled after refund)"})
-        client.post(f"payouts/{po_cancel['id']}/cancel")
-        print(f"Canceled payout created: {po_cancel['id']}")
+        try:
+            client.post(f"payouts/{po_cancel['id']}/cancel")
+            print(f"Canceled payout created: {po_cancel['id']}")
+        except RuntimeError as e:
+            print(f"Note: payout {po_cancel['id']} settled before cancel ({e})")
     # Pay out remaining available so balance is $0.00 before refund
     avail, _ = get_usd_balance(client)
     if avail > 0:
-        client.post("payouts", {"amount": avail, "currency": "usd", "description": "Automatic payout to bank ****6621"})
-        time.sleep(0.5)
+        create_payout_and_wait(client, avail, "Automatic payout to bank ****6621")
     # Refund $1,874.55 of the catering charge -> drives available balance to -$1,874.55
+    old_avail, old_pend = get_usd_balance(client)
     refund = client.post(
         "refunds",
         {
@@ -184,7 +206,7 @@ def case_negative_after_refund(client):
             "reason": "requested_by_customer",
         },
     )
-    avail, pend = get_usd_balance(client)
+    avail, pend = wait_for_balance_update(client, old_avail, old_pend)
     print(f"Refund created: {refund['id']} | amount=${refund['amount']/100:,.2f}")
     print(f"-${abs(avail)/100:,.2f} (negative after refund). The $4,200.00 payout was canceled to cover the refund. Payouts resume once your balance is positive.")
 

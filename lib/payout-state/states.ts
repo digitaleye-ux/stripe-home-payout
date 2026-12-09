@@ -50,8 +50,12 @@ export function classify(rows: BalanceTransaction[]): Classification {
   const next = nextPayout(rows);
 
   // (1) negative_after_refund
+  // The rule requires the *current* available balance to be negative
+  // (data-model invariant: negative_after_refund => available_balance < 0).
+  // A ledger that went negative mid-history but has since recovered does not
+  // match; it falls through to the next rule.
   const canceled = scheduledPayoutCanceled(rows);
-  if (refundDroveNegative(rows) && canceled) {
+  if (available < 0 && refundDroveNegative(rows) && canceled) {
     return {
       state: "negative_after_refund",
       next: null, // forced null: a canceled payout is never the next payout

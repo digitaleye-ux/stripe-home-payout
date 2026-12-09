@@ -1,0 +1,61 @@
+balance_transaction_id,account_id,created_at,available_on,type,source_id,amount,fee,net,currency,balance_status,payout_id,payout_status,payout_arrival_date,payout_failure_reason,running_available_balance,running_pending_balance,description
+txn_0421,acct_test_maria_bakery,2026-11-17T09:12:05Z,2026-11-19,charge,ch_0318,4250,153,4097,usd,pending,,,,,420000,4097,Card payment - 2 dozen croissants
+txn_0422,acct_test_maria_bakery,2026-11-17T09:44:18Z,2026-11-19,charge,ch_0319,6800,227,6573,usd,pending,,,,,420000,10670,Card payment - breakfast pastry box
+txn_0423,acct_test_maria_bakery,2026-11-17T10:36:42Z,2026-11-19,charge,ch_0320,11500,364,11136,usd,pending,,,,,420000,21806,Card payment - office breakfast order
+txn_0424,acct_test_maria_bakery,2026-11-17T11:21:09Z,2026-11-19,charge,ch_0321,3200,123,3077,usd,pending,,,,,420000,24883,Card payment - sourdough and coffee
+txn_0425,acct_test_maria_bakery,2026-11-17T13:08:33Z,2026-11-19,charge,ch_0322,8400,274,8126,usd,pending,,,,,420000,33009,Card payment - birthday cake deposit
+txn_0426,acct_test_maria_bakery,2026-11-17T15:47:56Z,2026-11-19,charge,ch_0323,5900,201,5699,usd,pending,,,,,420000,38708,Card payment - assorted bread order
+txn_0427,acct_test_maria_bakery,2026-11-17T16:02:11Z,2026-11-17,fee,ch_0320,-250,0,-250,usd,available,,,,,419750,38708,Additional card processing fee
+txn_0428,acct_test_maria_bakery,2026-11-17T16:04:27Z,2026-11-17,fee,ch_0322,-125,0,-125,usd,available,,,,,419625,38708,Additional card processing fee
+txn_0429,acct_test_maria_bakery,2026-11-17T17:10:00Z,2026-11-17,payout,po_0081,-30000,0,-30000,usd,available,po_0081,failed,2026-11-18,account_closed,389625,38708,Daily automatic payout declined by bank
+txn_0430,acct_test_maria_bakery,2026-11-17T17:32:00Z,2026-11-17,payout,po_0082,-250000,0,-250000,usd,available,po_0082,paid,2026-11-18,,139625,38708,Daily automatic payout
+txn_0431,acct_test_maria_bakery,2026-11-18T08:58:14Z,2026-11-20,charge,ch_0324,14000,436,13564,usd,pending,,,,,139625,52272,Card payment - bakery catering tray
+txn_0432,acct_test_maria_bakery,2026-11-18T10:17:43Z,2026-11-20,charge,ch_0325,7200,239,6961,usd,pending,,,,,139625,59233,Card payment - cinnamon roll order
+txn_0433,acct_test_maria_bakery,2026-11-18T12:05:26Z,2026-11-20,charge,ch_0326,2800,111,2689,usd,pending,,,,,139625,61922,Card payment - lunch pastries
+txn_0434,acct_test_maria_bakery,2026-11-18T14:39:02Z,2026-11-20,charge,ch_0327,21000,639,20361,usd,pending,,,,,139625,82283,Card payment - event dessert order
+txn_0435,acct_test_maria_bakery,2026-11-18T15:12:08Z,2026-11-18,fee,ch_0324,-300,0,-300,usd,available,,,,,139325,82283,Additional card processing fee
+txn_0436,acct_test_maria_bakery,2026-11-18T15:14:51Z,2026-11-18,fee,ch_0327,-400,0,-400,usd,available,,,,,138925,82283,Additional card processing fee
+txn_0437,acct_test_maria_bakery,2026-11-18T17:05:00Z,2026-11-18,payout,po_0083,-60000,0,-60000,usd,available,po_0083,paid,2026-11-19,,78925,82283,Daily automatic payout
+txn_0438,acct_test_maria_bakery,2026-11-19T09:23:31Z,2026-11-23,charge,ch_0328,9500,306,9194,usd,pending,,,,,117633,52769,Card payment - breakfast sandwich order
+txn_0439,acct_test_maria_bakery,2026-11-19T11:06:19Z,2026-11-23,charge,ch_0329,18000,552,17448,usd,pending,,,,,117633,70217,Card payment - corporate pastry boxes
+txn_0440,acct_test_maria_bakery,2026-11-19T13:42:54Z,2026-11-23,charge,ch_0330,4800,169,4631,usd,pending,,,,,117633,74848,Card payment - fruit tart order
+txn_0441,acct_test_maria_bakery,2026-11-19T14:20:11Z,2026-11-19,fee,ch_0329,-200,0,-200,usd,available,,,,,117433,74848,Additional card processing fee
+txn_0442,acct_test_maria_bakery,2026-11-19T15:55:39Z,2026-11-19,refund,re_0012,-25000,0,-25000,usd,available,,,,,92433,74848,Refund of ch_0304 - catering order adjustment
+txn_0443,acct_test_maria_bakery,2026-11-20T09:11:04Z,2026-11-24,charge,ch_0331,140000,4090,135910,usd,pending,,,,,136008,167183,Card payment - wedding cake order
+txn_0444,acct_test_maria_bakery,2026-11-20T10:28:47Z,2026-11-24,charge,ch_0332,4500,160,4340,usd,pending,,,,,136008,171523,Card payment - cookie assortment
+txn_0445,acct_test_maria_bakery,2026-11-20T11:03:22Z,2026-11-20,fee,ch_0331,-500,0,-500,usd,available,,,,,135508,171523,Additional card processing fee
+txn_0446,acct_test_maria_bakery,2026-11-20T11:30:00Z,2026-11-20,payout,po_0084,-50000,0,-50000,usd,available,po_0084,canceled,2026-11-23,negative_balance_after_refund,85508,171523,Daily automatic payout
+txn_0447,acct_test_maria_bakery,2026-11-20T11:34:00Z,2026-11-20,payout,po_0085,-40000,0,-40000,usd,available,po_0085,canceled,2026-11-23,negative_balance_after_refund,45508,171523,Daily automatic payout
+txn_0448,acct_test_maria_bakery,2026-11-20T12:16:38Z,2026-11-20,refund,re_0013,-138000,0,-138000,usd,available,,,,,-92492,171523,Refund of ch_0331 - wedding cake order canceled
+txn_0449,acct_test_maria_bakery,2026-11-20T12:21:05Z,2026-11-20,payout_cancel,po_0084,50000,0,50000,usd,available,po_0084,canceled,,negative_balance_after_refund,-42492,171523,Payout canceled after wedding cake refund
+txn_0450,acct_test_maria_bakery,2026-11-20T12:22:17Z,2026-11-20,payout_cancel,po_0085,40000,0,40000,usd,available,po_0085,canceled,,negative_balance_after_refund,-2492,171523,Payout canceled after wedding cake refund
+txn_0451,acct_test_maria_bakery,2026-11-21T08:41:26Z,2026-11-24,charge,ch_0333,7800,256,7544,usd,pending,,,,,-2492,179067,Card payment - weekend breakfast order
+txn_0452,acct_test_maria_bakery,2026-11-21T10:14:03Z,2026-11-24,charge,ch_0334,5500,190,5310,usd,pending,,,,,-2492,184377,Card payment - loaf and pastry order
+txn_0453,acct_test_maria_bakery,2026-11-21T11:52:49Z,2026-11-24,charge,ch_0335,12500,393,12107,usd,pending,,,,,-2492,196484,Card payment - weekend cake pickup
+txn_0454,acct_test_maria_bakery,2026-11-21T14:08:17Z,2026-11-24,charge,ch_0336,3700,137,3563,usd,pending,,,,,-2492,200047,Card payment - muffins and coffee
+txn_0455,acct_test_maria_bakery,2026-11-21T15:02:40Z,2026-11-21,fee,ch_0335,-300,0,-300,usd,available,,,,,-2792,200047,Additional card processing fee
+txn_0456,acct_test_maria_bakery,2026-11-22T09:04:52Z,2026-11-24,charge,ch_0337,8800,285,8515,usd,pending,,,,,-2792,208562,Card payment - Sunday brunch pastries
+txn_0457,acct_test_maria_bakery,2026-11-22T10:37:15Z,2026-11-24,charge,ch_0338,4400,158,4242,usd,pending,,,,,-2792,212804,Card payment - sourdough order
+txn_0458,acct_test_maria_bakery,2026-11-22T12:19:06Z,2026-11-24,charge,ch_0339,6900,230,6670,usd,pending,,,,,-2792,219474,Card payment - pie and bread order
+txn_0459,acct_test_maria_bakery,2026-11-22T13:56:44Z,2026-11-24,charge,ch_0340,12000,378,11622,usd,pending,,,,,-2792,231096,Card payment - holiday dessert preorder
+txn_0460,acct_test_maria_bakery,2026-11-22T14:11:28Z,2026-11-22,fee,ch_0340,-200,0,-200,usd,available,,,,,-2992,231096,Additional card processing fee
+txn_0461,acct_test_maria_bakery,2026-11-23T08:35:12Z,2026-11-25,charge,ch_0341,10500,335,10165,usd,pending,,,,,28281,209988,Card payment - morning pastry delivery
+txn_0462,acct_test_maria_bakery,2026-11-23T10:48:31Z,2026-11-25,charge,ch_0342,7400,245,7155,usd,pending,,,,,28281,217143,Card payment - assorted lunch pastries
+txn_0463,acct_test_maria_bakery,2026-11-23T13:17:09Z,2026-11-25,charge,ch_0343,12000,378,11622,usd,pending,,,,,28281,228765,Card payment - holiday dessert preorder
+txn_0464,acct_test_maria_bakery,2026-11-23T14:06:55Z,2026-11-23,fee,ch_0343,-200,0,-200,usd,available,,,,,28081,228765,Additional card processing fee
+txn_0465,acct_test_maria_bakery,2026-11-23T17:08:00Z,2026-11-23,payout,po_0086,-9000,0,-9000,usd,available,po_0086,paid,2026-11-24,,19081,228765,Daily automatic payout
+txn_0466,acct_test_maria_bakery,2026-11-24T09:27:43Z,2026-11-26,charge,ch_0344,3100,120,2980,usd,pending,,,,,218904,31922,Card payment - breakfast rolls
+txn_0467,acct_test_maria_bakery,2026-11-24T12:43:18Z,2026-11-26,charge,ch_0345,8000,262,7738,usd,pending,,,,,218904,39660,Card payment - pumpkin pie order
+txn_0468,acct_test_maria_bakery,2026-11-24T14:09:07Z,2026-11-24,fee,ch_0345,-400,0,-400,usd,available,,,,,218504,39660,Additional card processing fee
+txn_0469,acct_test_maria_bakery,2026-11-24T17:12:00Z,2026-11-24,payout,po_0087,-150000,0,-150000,usd,available,po_0087,paid,2026-11-25,,68504,39660,Daily automatic payout
+txn_0470,acct_test_maria_bakery,2026-11-25T09:51:36Z,2026-11-27,charge,ch_0346,6000,204,5796,usd,pending,,,,,97446,16514,Card payment - dinner roll order
+txn_0471,acct_test_maria_bakery,2026-11-25T11:38:24Z,2026-11-27,charge,ch_0347,9000,291,8709,usd,pending,,,,,97446,25223,Card payment - holiday pie pickup
+txn_0472,acct_test_maria_bakery,2026-11-25T13:22:15Z,2026-11-25,fee,ch_0347,-200,0,-200,usd,available,,,,,97246,25223,Additional card processing fee
+txn_0473,acct_test_maria_bakery,2026-11-25T17:06:00Z,2026-11-25,payout,po_0088,-50000,0,-50000,usd,available,po_0088,paid,2026-11-26,,47246,25223,Daily automatic payout
+txn_0474,acct_test_maria_bakery,2026-11-26T08:15:00Z,2026-11-26,payout,po_0089,-57964,0,-57964,usd,available,po_0089,paid,2026-11-27,,0,14505,Daily automatic payout before holiday closure
+txn_0475,acct_test_maria_bakery,2026-11-28T10:32:48Z,2026-12-01,charge,ch_0348,6500,219,6281,usd,pending,,,,,14505,6281,Card payment - weekend bread pickup
+txn_0476,acct_test_maria_bakery,2026-11-29T11:47:29Z,2026-12-01,charge,ch_0349,5200,181,5019,usd,pending,,,,,14505,11300,Card payment - Sunday pastry box
+txn_0477,acct_test_maria_bakery,2026-11-30T07:42:16Z,2026-11-30,refund,re_0014,-2000,0,-2000,usd,available,,,,,12505,11300,Refund of ch_0346 - missing dinner rolls
+txn_0478,acct_test_maria_bakery,2026-11-30T07:51:03Z,2026-11-30,fee,ch_0349,-150,0,-150,usd,available,,,,,12355,11300,Additional card processing fee
+txn_0479,acct_test_maria_bakery,2026-11-30T08:05:00Z,2026-11-30,payout,po_0090,-4000,0,-4000,usd,available,po_0090,in_transit,2026-11-30,,8355,11300,Payroll morning automatic payout
+txn_0480,acct_test_maria_bakery,2026-11-30T08:09:00Z,2026-11-30,payout,po_0091,-8355,0,-8355,usd,available,po_0091,in_transit,2026-12-01,,0,11300,Daily automatic payout

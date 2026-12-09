@@ -19,6 +19,7 @@ const KNOWN_CASES = new Set([
   "case_pending_only",
   "case_no_payout",
   "case_negative_after_refund",
+  "case_held_out_fortnight",
 ]);
 
 export const dynamic = "force-dynamic";
@@ -41,7 +42,9 @@ export async function GET(
     }
     fixtureName = `${requestedCase}.csv`;
   } else {
-    fixtureName = "maria_bakery_balance_transactions_sep_nov_2026.csv";
+    // Default: Maria's real held-out payroll fortnight (17-30 Nov), a valid
+    // ledger that resolves to her current payout state.
+    fixtureName = "case_held_out_fortnight.csv";
   }
 
   let csvText: string;
