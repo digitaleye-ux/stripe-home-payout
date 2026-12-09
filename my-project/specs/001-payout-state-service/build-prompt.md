@@ -40,7 +40,19 @@ Each of Maria's four cases loads its own fixture, derived from that same test-mo
 >
 > **Tests** (`vitest`): unit (`ledger`, `states`, `messages`), integration (`four-cases` → each fixture resolves to its one expected state with exact figures), contract (`response-schema` → every response validates against the schema). Cover first-match ordering, the `created_at` tie-break, account-mismatch rejection, no-placeholder messages, and determinism (same input → identical output).
 >
-> **Done when**: all four cases return the right state and exact numbers, every response is schema-valid, messages carry no `{...}`, and the full `vitest` suite passes. Follow `quickstart.md` to verify.
+> **Home layout (build around Panel 1)**: Build the redesigned Dashboard Home as a Next.js server component at `app/page.tsx`, styled with a CSS module `app/home.module.css`. Panel 1 is the hero: a two-card top row of **Balance** (left) and **Next payout** (right), both rendering *only* what the `PayoutStateResponse` returns — the page does no balance math of its own. Below Panel 1, lay out the remaining panels in the agreed rank: Net volume, Failed payments, Disputes, Gross volume, then Recent activity and Successful payments lists, then Today; the lowest-value panels (New customers, Recommendations, Setup guide) drop to the bottom. The page loads a fixture via `?case=<name>` and **defaults (no param) to the real held-out fortnight** `fixtures/case_held_out_fortnight.csv`. Follow the visual tokens in `DESIGN.md` — but note `DESIGN.md`'s generated palette is mislabeled/partly corrupt (e.g. `color.surface.base=#000000`, `radius.xl=119988px`); use the real Stripe dashboard values (white cards on a `#f6f9fc` canvas, text `#1a2c44` / secondary `#3c4f69`, hairline `#d4dee9`, accent `#533afd` reserved for links and the primary action). The `negative_after_refund` state renders as a Banner (tinted surface, left `#c0123c` rule, alert icon).
+>
+> **Deploy to Vercel**: Deploy the app to Vercel (project `stripe-home-payout`, live at `https://stripe-home-payout-alpha.vercel.app`). The route and Home page are server-rendered on demand (`dynamic = "force-dynamic"`), so no fixture is baked into a static build. After deploy, fetch each `?case=` view on the live URL and confirm it renders its expected state, not an error page.
+>
+> **Done when**: all four cases return the right state and exact numbers, every response is schema-valid, messages carry no `{...}`, and the full `vitest` suite passes (follow `quickstart.md` to verify); and the app is live on Vercel with each view loading correctly on the live URL:
+>
+> - `https://stripe-home-payout-alpha.vercel.app/?case=case_payout_scheduled` → `payout_scheduled`
+> - `https://stripe-home-payout-alpha.vercel.app/?case=case_pending_only` → `pending_only`
+> - `https://stripe-home-payout-alpha.vercel.app/?case=case_no_payout` → `no_payout`
+> - `https://stripe-home-payout-alpha.vercel.app/?case=case_negative_after_refund` → `negative_after_refund`
+> - `https://stripe-home-payout-alpha.vercel.app/?case=case_held_out_fortnight` → `payout_scheduled` (also the default at `/`)
+>
+> Confirm each by checking the rendered Balance / Next-payout figures match the service's output for that fixture, and that the API route `GET /api/payout-state/acct_test_maria_bakery?case=<name>` returns the matching schema-valid JSON on the live host.
 
 ## Open items — RESOLVED
 
